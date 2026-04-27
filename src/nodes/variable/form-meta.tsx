@@ -1,28 +1,27 @@
-/**
- * Copyright (c) 2025 Bytedance Ltd. and/or its affiliates
- * SPDX-License-Identifier: MIT
- */
-
 import { FormMeta, FormRenderProps } from '@flowgram.ai/free-layout-editor';
-import { AssignRows, createInferAssignPlugin, DisplayOutputs } from '@flowgram.ai/form-materials';
+import { createInferAssignPlugin, DisplayOutputs } from '@flowgram.ai/form-materials';
 
 import { FormHeader, FormContent } from '../../form-components';
 import { VariableNodeJSON } from './types';
 import { defaultFormMeta } from '../default-form-meta';
-import { useIsSidebar } from '../../hooks';
+import { useIsSidebar, useNodeRenderContext } from '../../hooks';
+import { VariableAssignRows } from './variable-assign-rows';
 
-export const FormRender = ({ form }: FormRenderProps<VariableNodeJSON>) => {
+const FormRender = ({ form }: FormRenderProps<VariableNodeJSON>) => {
   const isSidebar = useIsSidebar();
+  const { readonly } = useNodeRenderContext();
 
   return (
     <>
       <FormHeader />
       <FormContent>
-        {isSidebar ? <AssignRows name="assign" /> : <DisplayOutputs displayFromScope />}
+        {isSidebar ? <VariableAssignRows readonly={readonly} /> : <DisplayOutputs displayFromScope />}
       </FormContent>
     </>
   );
 };
+
+export { FormRender };
 
 export const formMeta: FormMeta = {
   render: (props) => <FormRender {...props} />,

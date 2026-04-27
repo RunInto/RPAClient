@@ -1,29 +1,8 @@
-import { useMemo, useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import type { TreeNodeData } from '@douyinfe/semi-ui/lib/es/tree';
-import { AutoComplete, Select, Input, Space } from '@douyinfe/semi-ui';
+import { Select, Input, Space, TreeSelect, IconButton } from '@douyinfe/semi-ui';
+import { IconSetting } from '@douyinfe/semi-icons';
 import { useVariableTree, ConditionRowValueType } from '@flowgram.ai/form-materials';
-
-function flattenVariableTree(
-  treeData: TreeNodeData[],
-): { value: string; label: string }[] {
-  const result: { value: string; label: string }[] = [];
-
-  function walk(nodes: TreeNodeData[], parentPath: string[]) {
-    for (const node of nodes) {
-      const key = String(node.value ?? node.key ?? '');
-      const currentPath = [...parentPath, key];
-      if (node.children && node.children.length > 0) {
-        walk(node.children, currentPath);
-      } else {
-        const label = currentPath.join('.');
-        result.push({ value: label, label });
-      }
-    }
-  }
-
-  walk(treeData, []);
-  return result;
-}
 
 interface CustomConditionRowProps {
   value?: ConditionRowValueType;
@@ -54,9 +33,6 @@ export function CustomConditionRow({
   readonly,
 }: CustomConditionRowProps) {
   const treeData = useVariableTree({});
-  const [searchInput, setSearchInput] = useState('');
-
-  const flatOptions = useMemo(() => flattenVariableTree(treeData), [treeData]);
 
   const currentLeftPath =
     value?.left?.type === 'ref' && Array.isArray(value.left.content)
@@ -66,29 +42,10 @@ export function CustomConditionRow({
   const currentRightValue =
     value?.right?.type === 'constant' ? String(value.right.content ?? '') : '';
 
-  const filteredOptions = useMemo(() => {
-    if (!searchInput) return flatOptions;
-    const lower = searchInput.toLowerCase();
-    const filtered = flatOptions.filter((opt) =>
-      opt.label.toLowerCase().includes(lower),
-    );
-    const hasExactMatch = filtered.some((opt) => opt.value === searchInput);
-    if (!hasExactMatch && searchInput.trim()) {
-      filtered.push({
-        value: searchInput,
-        label: `自定义: ${searchInput}`,
-      });
-    }
-    return filtered;
-  }, [searchInput, flatOptions]);
-
-  const handleLeftChange = useCallback(
-    (newValue: string | number) => {
-      const pathStr = String(newValue);
-      setSearchInput('');
-      const contentArray = pathStr ? pathStr.split('.') : [];
+  const handleRefChange = useCallback(
+    (content: string[]) => {
       onChange({
-        left: { type: 'ref' as const, content: contentArray },
+        left: { type: 'ref' as const, content },
         operator: currentOperator,
         right: value?.right,
       });
@@ -96,15 +53,29 @@ export function CustomConditionRow({
     [currentOperator, value?.right, onChange],
   );
 
-  const handleLeftSearch = useCallback((inputValue: string) => {
-    setSearchInput(inputValue);
-  }, []);
+  const handleInputChange = useCallback(
+    (newValue: string) => {
+      const contentArray = newValue ? newValue.split('.') : [];
+      handleRefChange(contentArray);
+    },
+    [handleRefChange],
+  );
+
+  const handleTreeSelectChange = useCallback(
+    (_value: unknown, node: TreeNodeData & { keyPath?: string[] }) => {
+      if (node?.keyPath && Array.isArray(node.keyPath)) {
+        handleRefChange([...node.keyPath]);
+      }
+    },
+    [handleRefChange],
+  );
 
   const handleOperatorChange = useCallback(
-    (op: string | number | boolean | any[] | Record<string, any>) => {
+    (op: unknown) => {
+      if (op === undefined || op === null) return;
       onChange({
         left: value?.left,
-        operator: op as string,
+        operator: String(op),
         right: value?.right,
       });
     },
@@ -124,14 +95,31 @@ export function CustomConditionRow({
 
   return (
     <Space align="center" style={{ width: '100%', ...style }}>
-      <AutoComplete
-        data={filteredOptions}
+      <Input
         value={currentLeftPath}
         placeholder="选择变量或输入自定义字段"
         style={{ flex: 1, minWidth: 100, overflow: 'hidden' }}
         disabled={readonly}
-        onSearch={handleLeftSearch}
-        onChange={handleLeftChange}
+        onChange={handleInputChange}
+      />
+      <TreeSelect
+        treeData={treeData}
+        value={currentLeftPath}
+        disabled={readonly}
+        dropdownMatchSelectWidth={false}
+        size="small"
+        filterTreeNode
+        onChange={handleTreeSelectChange}
+        triggerRender={() => (
+          <IconButton
+            disabled={readonly}
+            size="small"
+            theme="borderless"
+            icon={<IconSetting size="small" />}
+          />
+        )}
+        showClear={false}
+        placeholder="选择变量"
       />
       <Select
         value={currentOperator}

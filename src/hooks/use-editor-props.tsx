@@ -263,6 +263,10 @@ export function useEditorProps(
       onAllLayersRendered(ctx) {
         // ctx.tools.autoLayout(); // init auto layout
         ctx.tools.fitView(false);
+        // 等待 fitView 完成后再设置缩放为 100%，避免被 fitView 覆盖
+        requestAnimationFrame(() => {
+          ctx.playground.config.updateZoom(1);
+        });
         console.log('--- Playground rendered ---');
       },
       /**

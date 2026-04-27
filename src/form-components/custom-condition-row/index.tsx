@@ -98,7 +98,7 @@ export function CustomConditionRow({
       <Input
         value={currentLeftPath}
         placeholder="选择变量或输入自定义字段"
-        style={{ flex: 1, minWidth: 100, overflow: 'hidden' }}
+        style={{ flex: 1, minWidth: 60, overflow: 'hidden' }}
         disabled={readonly}
         onChange={handleInputChange}
       />
@@ -107,6 +107,7 @@ export function CustomConditionRow({
         value={currentLeftPath}
         disabled={readonly}
         dropdownMatchSelectWidth={false}
+        dropdownStyle={{ minWidth: 120 }}
         size="small"
         filterTreeNode
         onChange={handleTreeSelectChange}
@@ -125,6 +126,8 @@ export function CustomConditionRow({
         value={currentOperator}
         style={{ width: 120 }}
         disabled={readonly}
+        dropdownMatchSelectWidth={false}
+        dropdownStyle={{ minWidth: 120 }}
         onChange={handleOperatorChange}
       >
         {OPERATORS.map((op) => (
@@ -135,7 +138,7 @@ export function CustomConditionRow({
       </Select>
       <Input
         value={currentRightValue}
-        style={{ flex: 1, minWidth: 60 }}
+        style={{ flex: 1, minWidth: 40 }}
         disabled={readonly}
         placeholder="输入值"
         onChange={handleRightChange}

@@ -399,6 +399,6 @@ export function useEditorProps(
         createPanelManagerPlugin(),
       ],
     }),
-    []
+    [initialData, nodeRegistries]
   );
 }

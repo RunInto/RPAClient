@@ -7,12 +7,12 @@ import { useLayoutEffect } from 'react';
 
 import { nanoid } from 'nanoid';
 import { Field, FieldArray, I18n, WorkflowNodePortsData } from '@flowgram.ai/free-layout-editor';
-import { ConditionRow, ConditionRowValueType } from '@flowgram.ai/form-materials';
+import { ConditionRowValueType } from '@flowgram.ai/form-materials';
 import { Button, Select, Space } from '@douyinfe/semi-ui';
 import { IconCrossCircleStroked, IconDelete, IconPlus } from '@douyinfe/semi-icons';
 
 import { useNodeRenderContext, useIsSidebar } from '../../../hooks';
-import { Feedback, FormItem } from '../../../form-components';
+import { Feedback, FormItem, CustomConditionRow } from '../../../form-components';
 import { ConditionBranch, ConditionBranchLogic, ConditionPort } from './styles';
 
 interface ConditionValue {
@@ -77,7 +77,7 @@ export function ConditionInputs() {
                           {({ field: conditionField }) => (
                             <Space align="center" style={{ padding: '6px 0', width: '100%' }}>
                               <div style={{ flex: 1 }}>
-                                <ConditionRow
+                                <CustomConditionRow
                                   readonly={readonly}
                                   value={conditionField.value.value}
                                   onChange={(v) => {

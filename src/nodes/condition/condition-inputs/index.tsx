@@ -7,13 +7,12 @@ import { useLayoutEffect } from 'react';
 
 import { nanoid } from 'nanoid';
 import { Field, FieldArray, I18n } from '@flowgram.ai/free-layout-editor';
-import { ConditionRow, ConditionRowValueType } from '@flowgram.ai/form-materials';
+import { ConditionRowValueType } from '@flowgram.ai/form-materials';
 import { Button } from '@douyinfe/semi-ui';
 import { IconPlus, IconCrossCircleStroked } from '@douyinfe/semi-icons';
 
 import { useNodeRenderContext } from '../../../hooks';
-import { FormItem } from '../../../form-components';
-import { Feedback } from '../../../form-components';
+import { FormItem, Feedback, CustomConditionRow } from '../../../form-components';
 import { ConditionPort } from './styles';
 
 interface ConditionValue {
@@ -39,7 +38,7 @@ export function ConditionInputs() {
               {({ field: childField, fieldState: childState }) => (
                 <FormItem name="if" type="boolean" required={true} labelWidth={50}>
                   <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <ConditionRow
+                    <CustomConditionRow
                       readonly={readonly}
                       style={{ flexGrow: 1, overflow: 'hidden' }}
                       value={childField.value.value}

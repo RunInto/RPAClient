@@ -21,7 +21,7 @@ export const MultiConditionNodeRegistry: FlowNodeRegistry = {
   info: {
     icon: iconCondition,
     description:
-      'Connect multiple downstream branches. Only the corresponding branch will be executed if the set conditions are met.',
+      '连接多个下游分支，仅当设置的条件满足时执行对应分支。',
   },
   meta: {
     defaultPorts: [{ type: 'input' }],

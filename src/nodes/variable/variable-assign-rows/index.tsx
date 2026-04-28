@@ -82,7 +82,7 @@ export function VariableAssignRows({ readonly }: { readonly?: boolean }) {
                   <VariableSelector
                     style={{ width: '100%', height: 26 } as React.CSSProperties}
                     value={row.left?.content}
-                    config={{ placeholder: 'Select Left' }}
+                    config={{ placeholder: '选择变量' }}
                     onChange={(v: string[] | undefined) =>
                       childField.onChange({ ...row, left: { type: 'ref', content: v } })
                     }
@@ -91,7 +91,7 @@ export function VariableAssignRows({ readonly }: { readonly?: boolean }) {
                   <BlurInput
                     style={{ height: 26 } as React.CSSProperties}
                     size="small"
-                    placeholder="Input Name"
+                    placeholder="输入名称"
                     value={row.left}
                     onChange={(v: string) => childField.onChange({ ...row, left: v })}
                   />
@@ -213,10 +213,10 @@ export function VariableAssignRows({ readonly }: { readonly?: boolean }) {
           })}
           <div style={{ display: 'flex', gap: 5 }}>
             <Button size="small" theme="borderless" icon={<IconPlus />} onClick={() => field.append({ operator: 'assign' })}>
-              Assign
+              赋值
             </Button>
             <Button size="small" theme="borderless" icon={<IconPlus />} onClick={() => field.append({ operator: 'declare' })}>
-              Declaration
+              声明
             </Button>
           </div>
         </div>

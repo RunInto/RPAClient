@@ -21,7 +21,7 @@ export const LoopNodeRegistry: FlowNodeRegistry = {
   info: {
     icon: iconLoop,
     description:
-      'Used to repeatedly execute a series of tasks by setting the number of iterations and logic.',
+      '通过设置迭代次数和逻辑，用于重复执行一系列任务。',
   },
   meta: {
     /**
@@ -82,7 +82,7 @@ export const LoopNodeRegistry: FlowNodeRegistry = {
       id: `loop_${nanoid(5)}`,
       type: WorkflowNodeType.Loop,
       data: {
-        title: `Loop_${++index}`,
+        title: `循环_${++index}`,
       },
       blocks: [
         {

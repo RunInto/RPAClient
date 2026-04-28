@@ -16,7 +16,7 @@ import { FormItem } from '../../../form-components';
 
 const BODY_TYPE_OPTIONS = [
   {
-    label: 'None',
+    label: '无',
     value: 'none',
   },
   {
@@ -24,7 +24,7 @@ const BODY_TYPE_OPTIONS = [
     value: 'JSON',
   },
   {
-    label: 'Raw Text',
+    label: '原始文本',
     value: 'raw-text',
   },
 ];
@@ -41,7 +41,7 @@ export function Body() {
               <JsonEditorWithVariables
                 value={field.value?.content}
                 readonly={readonly}
-                activeLinePlaceholder="use var by '@'"
+                activeLinePlaceholder="使用'@'插入变量"
                 onChange={(value) => {
                   field.onChange({ type: 'template', content: value });
                 }}
@@ -57,7 +57,7 @@ export function Body() {
                 disableMarkdownHighlight
                 readonly={readonly}
                 style={{ flexGrow: 1 }}
-                placeholder="Input raw text, use var by '{'"
+                placeholder="输入原始文本，使用'{'插入变量"
                 onChange={(value) => {
                   field.onChange(value!);
                 }}
@@ -74,7 +74,7 @@ export function Body() {
     <Field<string> name="body.bodyType" defaultValue="JSON">
       {({ field }) => (
         <div style={{ marginTop: 5 }}>
-          <FormItem name="Body" vertical type="object">
+          <FormItem name="请求体" vertical type="object">
             <Select
               value={field.value}
               onChange={(value) => {

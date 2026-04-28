@@ -18,7 +18,7 @@ export const formMeta: FormMeta<ValidationNodeJSON> = {
   render: renderForm,
   validateTrigger: ValidateTrigger.onChange,
   validate: {
-    title: ({ value }: { value: string }) => (value ? undefined : 'Title is required'),
+    title: ({ value }: { value: string }) => (value ? undefined : '标题不能为空'),
     'validations.*': ({ value }) => {
       const item = value as { name?: string; expression?: string };
       if (!item.name?.trim()) return '校验项名称不能为空';

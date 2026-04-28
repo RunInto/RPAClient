@@ -45,7 +45,7 @@ export function Api() {
                 disableMarkdownHighlight
                 readonly={readonly}
                 style={{ flexGrow: 1 }}
-                placeholder="Input URL, use var by '{'"
+                placeholder="输入URL，使用'{'插入变量"
                 value={field.value}
                 onChange={(value) => {
                   field.onChange(value!);

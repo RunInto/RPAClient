@@ -18,12 +18,12 @@ const OPERATORS = [
   { value: 'gte', label: '>=' },
   { value: 'lt', label: '<' },
   { value: 'lte', label: '<=' },
-  { value: 'contains', label: 'contains' },
-  { value: 'not_contains', label: 'not contains' },
-  { value: 'is_empty', label: 'is empty' },
-  { value: 'is_not_empty', label: 'is not empty' },
-  { value: 'in', label: 'in' },
-  { value: 'nin', label: 'not in' },
+  { value: 'contains', label: '包含' },
+  { value: 'not_contains', label: '不包含' },
+  { value: 'is_empty', label: '为空' },
+  { value: 'is_not_empty', label: '不为空' },
+  { value: 'in', label: '属于' },
+  { value: 'nin', label: '不属于' },
 ];
 
 export function CustomConditionRow({

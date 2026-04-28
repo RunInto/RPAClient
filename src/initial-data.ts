@@ -17,7 +17,7 @@ export const initialData: FlowDocumentJSON = {
         },
       },
       data: {
-        title: 'Start',
+        title: '开始',
         outputs: {
           type: 'object',
           properties: {
@@ -57,7 +57,7 @@ export const initialData: FlowDocumentJSON = {
         },
       },
       data: {
-        title: 'Condition',
+        title: '条件',
         conditions: [
           {
             key: 'if_0',
@@ -86,7 +86,7 @@ export const initialData: FlowDocumentJSON = {
         },
       },
       data: {
-        title: 'End',
+        title: '结束',
         inputsValues: {
           success: {
             type: 'constant',
@@ -127,7 +127,7 @@ export const initialData: FlowDocumentJSON = {
           width: 240,
           height: 150,
         },
-        note: 'hi ~\n\nthis is a comment node\n\n- flowgram.ai',
+        note: '你好 ~\n\n这是一个批注节点\n\n- flowgram.ai',
       },
     },
     {
@@ -181,7 +181,7 @@ export const initialData: FlowDocumentJSON = {
         },
       },
       data: {
-        title: 'Loop_1',
+        title: '循环_1',
         loopFor: {
           type: 'ref',
           content: ['start_0', 'array_obj'],

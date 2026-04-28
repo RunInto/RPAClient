@@ -71,6 +71,15 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
         chainName: editingRule.chainName,
         chainCode: editingRule.chainCode,
         description: editingRule.description,
+        procCode: editingRule.procCode || '',
+        procVersion: editingRule.procVersion ?? 0,
+        formCode: editingRule.formCode || '',
+        regulaVer: editingRule.regulaVer ?? 0,
+        regulaStatu: editingRule.regulaStatu || '',
+        tableCode: editingRule.tableCode || '',
+        tableId: editingRule.tableId || '',
+        suCode: editingRule.suCode || '',
+        beCode: editingRule.beCode || '',
       });
     } else {
       editFormApi.reset();
@@ -104,7 +113,20 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
     setViewModalVisible(true);
   };
 
-  const handleEditSubmit = async (values: { chainName: string; chainCode: string; description?: string }) => {
+  const handleEditSubmit = async (values: {
+    chainName: string;
+    chainCode: string;
+    description?: string;
+    procCode?: string;
+    procVersion?: number;
+    formCode?: string;
+    regulaVer?: number;
+    regulaStatu?: string;
+    tableCode?: string;
+    tableId?: string;
+    suCode?: string;
+    beCode?: string;
+  }) => {
     if (!editingRule) return;
     try {
       await ruleChainApi.save({
@@ -113,6 +135,15 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
         chainCode: values.chainCode,
         description: values.description,
         graphData: editingRule.graphData ? JSON.parse(editingRule.graphData) : { nodes: [], edges: [] },
+        procCode: values.procCode,
+        procVersion: values.procVersion,
+        formCode: values.formCode,
+        regulaVer: values.regulaVer,
+        regulaStatu: values.regulaStatu,
+        tableCode: values.tableCode,
+        tableId: values.tableId,
+        suCode: values.suCode,
+        beCode: values.beCode,
       });
       Toast.success('更新成功');
       setEditModalVisible(false);
@@ -199,6 +230,28 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
         };
         return <Tag color={colorMap[status] || 'grey'} size="small">{labelMap[status] || status}</Tag>;
       },
+    },
+    {
+      title: '流程编号',
+      dataIndex: 'procCode',
+      key: 'procCode',
+      render: (text: string) => <Text type="secondary" size="small">{text || '-'}</Text>,
+    },
+    {
+      title: '规则状态',
+      dataIndex: 'regulaStatu',
+      key: 'regulaStatu',
+      render: (status: string) => {
+        if (status === '1') return <Tag color="red" size="small">弃用</Tag>;
+        if (status === '0') return <Tag color="orange" size="small">禁用</Tag>;
+        return <Tag size="small">{status || '-'}</Tag>;
+      },
+    },
+    {
+      title: '表单编号',
+      dataIndex: 'formCode',
+      key: 'formCode',
+      render: (text: string) => <Text type="secondary" size="small">{text || '-'}</Text>,
     },
     {
       title: '创建时间',
@@ -328,6 +381,83 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
             placeholder="请输入规则描述"
             rows={3}
           />
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Input
+                field="procCode"
+                label="流程编号"
+                placeholder="请输入流程编号"
+              />
+            </Col>
+            <Col span={12}>
+              <Form.InputNumber
+                field="procVersion"
+                label="流程版本"
+                placeholder="请输入流程版本"
+                min={0}
+                style={{ width: '100%' }}
+              />
+            </Col>
+          </Row>
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Input
+                field="formCode"
+                label="表单编号"
+                placeholder="请输入表单编号"
+              />
+            </Col>
+            <Col span={12}>
+              <Form.InputNumber
+                field="regulaVer"
+                label="审批规则版本"
+                placeholder="请输入审批规则版本"
+                min={0}
+                style={{ width: '100%' }}
+              />
+            </Col>
+          </Row>
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Select
+                field="regulaStatu"
+                label="规则状态"
+                placeholder="请选择规则状态"
+                optionList={[
+                  { label: '禁用', value: '0' },
+                  { label: '弃用', value: '1' },
+                ]}
+              />
+            </Col>
+            <Col span={12}>
+              <Form.Input
+                field="tableCode"
+                label="表编号"
+                placeholder="请输入表编号"
+              />
+            </Col>
+          </Row>
+          <Row gutter={16}>
+            <Col span={12}>
+              <Form.Input
+                field="tableId"
+                label="表ID"
+                placeholder="请输入表ID"
+              />
+            </Col>
+            <Col span={12}>
+              <Form.Input
+                field="suCode"
+                label="业务对象编号"
+                placeholder="请输入业务对象编号"
+              />
+            </Col>
+          </Row>
+          <Form.Input
+            field="beCode"
+            label="业务实体编号"
+            placeholder="请输入业务实体编号"
+          />
         </Form>
       </Modal>
 
@@ -379,9 +509,62 @@ const RuleListContent: React.FC<RuleListContentProps> = ({ onCreate }) => {
             </Row>
             <Row gutter={16} style={{ marginTop: 16 }}>
               <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>流程编号</Text>
+                <Input disabled value={viewingRule.procCode || '-'} style={{ width: '100%' }} />
+              </Col>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>流程版本</Text>
+                <Input disabled value={String(viewingRule.procVersion ?? 0)} style={{ width: '100%' }} />
+              </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 16 }}>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>表单编号</Text>
+                <Input disabled value={viewingRule.formCode || '-'} style={{ width: '100%' }} />
+              </Col>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>审批规则版本</Text>
+                <Input disabled value={String(viewingRule.regulaVer ?? 0)} style={{ width: '100%' }} />
+              </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 16 }}>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>规则状态</Text>
+                <Input
+                  disabled
+                  value={
+                    viewingRule.regulaStatu === '1' ? '弃用' :
+                    viewingRule.regulaStatu === '0' ? '禁用' : (viewingRule.regulaStatu || '-')
+                  }
+                  style={{ width: '100%' }}
+                />
+              </Col>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>表编号</Text>
+                <Input disabled value={viewingRule.tableCode || '-'} style={{ width: '100%' }} />
+              </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 16 }}>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>表ID</Text>
+                <Input disabled value={viewingRule.tableId || '-'} style={{ width: '100%' }} />
+              </Col>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>业务对象编号</Text>
+                <Input disabled value={viewingRule.suCode || '-'} style={{ width: '100%' }} />
+              </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 16 }}>
+              <Col span={12}>
+                <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>业务实体编号</Text>
+                <Input disabled value={viewingRule.beCode || '-'} style={{ width: '100%' }} />
+              </Col>
+              <Col span={12}>
                 <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>创建时间</Text>
                 <Input disabled value={dayjs(viewingRule.createTime).format('YYYY-MM-DD HH:mm:ss')} style={{ width: '100%' }} />
               </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 16 }}>
               <Col span={12}>
                 <Text type="tertiary" size="small" style={{ display: 'block', marginBottom: 4 }}>更新时间</Text>
                 <Input disabled value={dayjs(viewingRule.updateTime).format('YYYY-MM-DD HH:mm:ss')} style={{ width: '100%' }} />

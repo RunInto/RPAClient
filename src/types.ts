@@ -12,6 +12,15 @@ export interface RuleChainConfig {
   updateTime: string;
   createdBy: string;
   updatedBy: string;
+  procCode: string;
+  procVersion: number;
+  formCode: string;
+  regulaVer: number;
+  regulaStatu: string;
+  tableCode: string;
+  tableId: string;
+  suCode: string;
+  beCode: string;
 }
 
 export interface GraphData {
@@ -65,6 +74,15 @@ export interface SaveRuleChainRequest {
   };
   source?: string;
   createdBy?: string;
+  procCode?: string;
+  procVersion?: number;
+  formCode?: string;
+  regulaVer?: number;
+  regulaStatu?: string;
+  tableCode?: string;
+  tableId?: string;
+  suCode?: string;
+  beCode?: string;
 }
 
 export interface ValidationResult {

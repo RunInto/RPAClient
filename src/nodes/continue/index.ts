@@ -26,7 +26,7 @@ export const ContinueNodeRegistry: FlowNodeRegistry = {
   info: {
     icon: iconContinue,
     description:
-      'The final node of the workflow, used to return the result information after the workflow is run.',
+      '跳过当前迭代，继续下一次循环。',
   },
   /**
    * Render node via formMeta
@@ -37,7 +37,7 @@ export const ContinueNodeRegistry: FlowNodeRegistry = {
       id: `continue_${nanoid(5)}`,
       type: 'continue',
       data: {
-        title: `Continue_${++index}`,
+        title: `继续_${++index}`,
       },
     };
   },

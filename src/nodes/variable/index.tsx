@@ -16,7 +16,7 @@ export const VariableNodeRegistry: FlowNodeRegistry = {
   type: WorkflowNodeType.Variable,
   info: {
     icon: iconVariable,
-    description: 'Variable Assign and Declaration',
+    description: '变量赋值与声明',
   },
   meta: {
     size: {
@@ -29,7 +29,7 @@ export const VariableNodeRegistry: FlowNodeRegistry = {
       id: `variable_${nanoid(5)}`,
       type: 'variable',
       data: {
-        title: `Variable_${++index}`,
+        title: `变量_${++index}`,
         assign: [
           {
             operator: 'declare',

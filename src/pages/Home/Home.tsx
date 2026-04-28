@@ -170,30 +170,29 @@ const HomePage: React.FC = () => {
   };
 
   return (
-    <Layout style={{ minHeight: '100vh', backgroundColor: '#f5f7fa' }}>
-      <Sider style={{ backgroundColor: '#1e1e2d' }}>
+    <Layout style={{ minHeight: '100vh', backgroundColor: 'var(--semi-color-bg-0)' }}>
+      <Sider style={{ backgroundColor: 'var(--semi-color-bg-1)' }}>
         <Nav
-          style={{ height: '100%', maxWidth: 220, backgroundColor: '#1e1e2d' }}
+          style={{ height: '100%', maxWidth: 220 }}
           items={sidebarMenuItems}
           onSelect={({ itemKey }) => setCurrentView(itemKey as ViewType)}
           selectedKeys={[currentView]}
           header={{
             logo: (
               <Avatar
-                style={{ backgroundColor: '#7c3aed' }}
+                style={{ backgroundColor: 'var(--semi-color-primary)' }}
                 size="small"
               >
                 <IconUser />
               </Avatar>
             ),
             text: 'RPA工作流平台',
-            style: { color: '#fff' },
           }}
           footer={
             <div
               style={{
                 padding: '12px 16px',
-                borderTop: '1px solid rgba(255,255,255,0.08)',
+                borderTop: '1px solid var(--semi-color-border)',
               }}
             >
               <Space vertical spacing="tight" style={{ width: '100%' }}>
@@ -204,18 +203,18 @@ const HomePage: React.FC = () => {
                     justifyContent: 'space-between',
                   }}
                 >
-                  <Text type="tertiary" size="small" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                  <Text type="tertiary" size="small">
                     超积分
                   </Text>
                   <Text
                     strong
                     size="small"
-                    style={{ color: '#f0ad4e' }}
+                    style={{ color: 'var(--semi-color-warning)' }}
                   >
                     6,500
                   </Text>
                 </div>
-                <Text type="tertiary" size="small" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                <Text type="tertiary" size="small">
                   升级解锁更多权益
                 </Text>
                 <div
@@ -224,13 +223,13 @@ const HomePage: React.FC = () => {
                     alignItems: 'center',
                     marginTop: 8,
                     paddingTop: 8,
-                    borderTop: '1px solid rgba(255,255,255,0.08)',
+                    borderTop: '1px solid var(--semi-color-border)',
                   }}
                 >
-                  <Avatar size="extra-small" style={{ marginRight: 8, backgroundColor: '#7c3aed' }}>
+                  <Avatar size="extra-small" style={{ marginRight: 8 }}>
                     U
                   </Avatar>
-                  <Text size="small" style={{ color: 'rgba(255,255,255,0.7)' }}>test123456</Text>
+                  <Text size="small">test123456</Text>
                 </div>
               </Space>
             </div>
@@ -243,7 +242,6 @@ const HomePage: React.FC = () => {
               theme="solid"
               type="primary"
               onClick={handleCreate}
-              style={{ background: '#7c3aed', borderColor: '#7c3aed' }}
             >
               创建工作流
             </Button>
@@ -252,7 +250,7 @@ const HomePage: React.FC = () => {
       </Sider>
 
       <Layout>
-        <Content style={{ padding: '24px', backgroundColor: '#f5f7fa' }}>
+        <Content style={{ padding: '24px' }}>
           <Breadcrumb
             style={{ marginBottom: '20px' }}
             routes={['首页', currentViewConfig?.breadcrumb || '']}

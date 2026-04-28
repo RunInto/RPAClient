@@ -79,38 +79,6 @@
   align-items: center;
 }
 
-.semi-navigation .semi-navigation-item-text {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.semi-navigation .semi-navigation-item-selected .semi-navigation-item-text {
-  color: #fff;
-}
-
-.semi-navigation .semi-navigation-item-selected {
-  background: rgba(124, 58, 237, 0.2) !important;
-}
-
-.semi-navigation .semi-navigation-item:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-}
-
-.semi-navigation .semi-navigation-item-icon {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.semi-navigation .semi-navigation-item-selected .semi-navigation-item-icon {
-  color: #a78bfa;
-}
-
-.semi-navigation .semi-navigation-header-logo-text {
-  color: #fff !important;
-}
-
-.semi-navigation .semi-navigation-list-wrapper {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
 .semi-card {
   border-radius: 8px;
   border: 1px solid rgba(82, 100, 154, 0.13);
@@ -123,14 +91,4 @@
 
 .semi-modal-content {
   border-radius: 12px;
-}
-
-.semi-button-primary.semi-button-solid {
-  background: #7c3aed;
-  border-color: #7c3aed;
-}
-
-.semi-button-primary.semi-button-solid:hover {
-  background: #6d28d9;
-  border-color: #6d28d9;
 }

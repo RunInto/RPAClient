@@ -17,6 +17,7 @@ import {
 } from '@douyinfe/semi-icons';
 import { approvalLogApi, ApprovalLog } from '../../../api/approvalLog';
 import dayjs from 'dayjs';
+import { Tooltip } from '@douyinfe/semi-ui';
 
 const { Title, Text } = Typography;
 
@@ -141,15 +142,15 @@ const ApprovalLogContent: React.FC = () => {
     {
       title: '操作',
       key: 'action',
-      width: 80,
+      width: 60,
       render: (_: unknown, record: ApprovalLog) => (
-        <Button
-          theme="borderless"
-          icon={<IconEyeOpened />}
-          onClick={() => handleView(record)}
-        >
-          查看
-        </Button>
+        <Tooltip content="查看">
+          <Button
+            theme="borderless"
+            icon={<IconEyeOpened />}
+            onClick={() => handleView(record)}
+          />
+        </Tooltip>
       ),
     },
   ];

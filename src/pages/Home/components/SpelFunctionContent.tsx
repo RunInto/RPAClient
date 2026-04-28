@@ -182,24 +182,24 @@ const SpelFunctionContent: React.FC = () => {
     {
       title: '操作',
       key: 'action',
-      width: 150,
+      width: 80,
       render: (_: unknown, record: SpelFunction) => (
         <Space>
-          <Button
-            theme="borderless"
-            icon={<IconEdit />}
-            onClick={() => handleEdit(record)}
-          >
-            编辑
-          </Button>
-          <Button
-            theme="borderless"
-            type="danger"
-            icon={<IconDelete />}
-            onClick={() => handleDelete(record)}
-          >
-            删除
-          </Button>
+          <Tooltip content="编辑">
+            <Button
+              theme="borderless"
+              icon={<IconEdit />}
+              onClick={() => handleEdit(record)}
+            />
+          </Tooltip>
+          <Tooltip content="删除">
+            <Button
+              theme="borderless"
+              type="danger"
+              icon={<IconDelete />}
+              onClick={() => handleDelete(record)}
+            />
+          </Tooltip>
         </Space>
       ),
     },

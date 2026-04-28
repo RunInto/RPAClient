@@ -39,6 +39,10 @@ export function VariableAssignRows({ readonly }: { readonly?: boolean }) {
 
   const getExprContent = (value: any): string => {
     if (value?.right?.type === 'expression') return value.right.content || '';
+    // 兼容常量类型中包含 SpEL 表达式的情况
+    if (value?.right?.type === 'constant' && typeof value.right.content === 'string') {
+      return value.right.content || '';
+    }
     return '';
   };
 

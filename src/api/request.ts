@@ -34,4 +34,9 @@ export async function post<T>(url: string, data?: unknown, config?: object): Pro
   return response.data;
 }
 
+export async function del<T>(url: string, config?: object): Promise<ApiResponse<T>> {
+  const response = await instance.delete<ApiResponse<T>>(url, config);
+  return response.data;
+}
+
 export default instance;

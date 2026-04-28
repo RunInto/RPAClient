@@ -1,4 +1,4 @@
-import { get, post } from './request';
+import { get, post, del } from './request';
 import type {
   RuleChainConfig,
   GraphData,
@@ -7,45 +7,55 @@ import type {
   SaveRuleChainRequest
 } from '../types';
 
-export const ruleChainApi = {
-  list: (status?: string) =>
-    get<RuleChainConfig[]>(`/rule-chains/list${status ? `?status=${status}` : ''}`),
+const BASE = '/rule-chains';
 
-  get: (chainName: string) =>
-    get<RuleChainConfig>(`/rule-chains/get/${chainName}`),
+export const ruleChainApi = {
+  // ── 查询 ──────────────────────────────────
+
+  list: (status?: string) =>
+    get<RuleChainConfig[]>(`${BASE}/list${status ? `?status=${status}` : ''}`),
+
+  get: (id: string) =>
+    get<RuleChainConfig>(`${BASE}/${id}`),
 
   getByCode: (chainCode: string) =>
-    get<RuleChainConfig>(`/rule-chains/code/${chainCode}`),
-
-  save: (data: SaveRuleChainRequest) =>
-    post<RuleChainConfig>('/rule-chains/save', data),
-
-  publish: (id: string) =>
-    post<RuleChainConfig>(`/rule-chains/publish/${id}`),
-
-  unpublish: (id: string) =>
-    post<RuleChainConfig>(`/rule-chains/unpublish/${id}`),
-
-  archive: (id: string) =>
-    post<RuleChainConfig>(`/rule-chains/archive/${id}`),
-
-  delete: (id: string) =>
-    post<string>(`/rule-chains/delete/${id}`),
-
-  preview: (graphData: GraphData) =>
-    post<string>('/rule-chains/preview', graphData),
-
-  validate: (graphData: GraphData) =>
-    post<ValidationResult>('/rule-chains/validate', graphData),
-
-  execute: (chainName: string, data: Record<string, unknown>) =>
-    post<RuleResponse>('/rule/execute', { chainName, data }),
-
-  test: (chainName: string, data: Record<string, unknown>) =>
-    post<RuleResponse>('/rule/test', { chainName, data }),
+    get<RuleChainConfig>(`${BASE}/code/${chainCode}`),
 
   getAvailableChains: () =>
-    get<Record<string, string>>('/rule/chains'),
+    get<Record<string, string>>(`${BASE}/chains`),
+
+  // ── 生命周期 ──────────────────────────────
+
+  save: (data: SaveRuleChainRequest) =>
+    post<RuleChainConfig>(`${BASE}/save`, data),
+
+  publish: (id: string) =>
+    post<RuleChainConfig>(`${BASE}/${id}/publish`),
+
+  unpublish: (id: string) =>
+    post<RuleChainConfig>(`${BASE}/${id}/unpublish`),
+
+  archive: (id: string) =>
+    post<RuleChainConfig>(`${BASE}/${id}/archive`),
+
+  delete: (id: string) =>
+    del<string>(`${BASE}/${id}`),
+
+  // ── 校验/预览 ─────────────────────────────
+
+  preview: (graphData: GraphData) =>
+    post<string>(`${BASE}/preview`, graphData),
+
+  validate: (graphData: GraphData) =>
+    post<ValidationResult>(`${BASE}/validate`, graphData),
+
+  // ── 运行时 ────────────────────────────────
+
+  execute: (chainName: string, data: Record<string, unknown>) =>
+    post<RuleResponse>(`${BASE}/execute`, { chainName, data }),
+
+  test: (chainName: string, data: Record<string, unknown>) =>
+    post<RuleResponse>(`${BASE}/test`, { chainName, data }),
 };
 
 export type { RuleChainConfig, GraphData, GraphNode, GraphEdge, SaveRuleChainRequest, ValidationResult, RuleResponse } from '../types';
